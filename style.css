@@ -1,0 +1,377 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+:root {
+  /* TYPOGRAPHY */
+
+  --font-family: "Inter", sans-serif;
+  --pageTitle: 1.5rem;
+  --buttonText: 1rem;
+  --footerText1: 0.75rem;
+  --footerText2: 0.8125rem;
+  --labelText: 0.875rem;
+  --placeholderText: 0.875rem;
+  --inputText1: 0.875rem;
+  --inputText2: 1rem;
+
+  /* FONT WEIGHT */
+
+  --black: 900;
+  --veryBold: 800;
+  --bold: 700;
+  --semiBold: 600;
+  --medium: 500;
+  --regular: 400;
+
+  /* COLOR */
+
+  --pryColor: #007bff; /* (Bright Blue) */
+  --backgroundColor: #f8fafc;
+  --formBackgroundColor: #ffffff;
+  --inputBorderColor: #e5e7eb;
+  --placeholderTextColor: #9ca3af;
+  --pryTextColor: #111827;
+  --secondaryTextColor: #6b7280;
+  --dividerLineColor: #e5e7eb;
+  --iconColor: black;
+  --buttonTextColor: #ffffff;
+  --subheadingTextColor: #6b7280;
+  --hoverColor: #0069d9;
+  --activeColor: #0056b3;
+  --linkHover: #f5f5f5;
+  --linkActive: #e5e5e5;
+  --inputBackgroundColor: #ffffff;
+
+  /* SPACING */
+
+  --space0: 5rem;
+  --space1: 2rem;
+  --space2: 1.5rem;
+  --space3: 1rem;
+  --space4: 0.75rem;
+  --space5: 0.5rem;
+  --space6: 0.25rem;
+}
+
+[data-theme="dark"] {
+  --pryColor: #007bff; /* keep brand blue */
+  --backgroundColor: #0f172a; /* dark page background */
+  --formBackgroundColor: #1e293b; /* dark card/background */
+  --inputBorderColor: #334155; /* darker neutral border */
+  --placeholderTextColor: #64748b;
+  --pryTextColor: #f1f5f9; /* main text */
+  --secondaryTextColor: #94a3b8; /* muted text */
+  --dividerLineColor: #334155;
+  --iconColor: #f1f5f9;
+  --buttonTextColor: #ffffff; /* stays white on blue */
+  --subheadingTextColor: #94a3b8;
+  --hoverColor: #0069d9; /* same as light */
+  --activeColor: #0056b3; /* same as light */
+  --linkHover: #1e293b; /* darker hover for links */
+  --linkActive: #334155;
+  --inputBackgroundColor: #273244;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+}
+
+body {
+  background-color: var(--backgroundColor);
+}
+
+.login-and-registration-page {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  row-gap: var(--space1);
+  padding: 0 1rem;
+  margin: var(--space0) auto;
+}
+
+.login-register-background-container {
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  padding: var(--space6);
+  box-shadow: 0 var(--space6) var(--space4) rgba(0, 0, 0, 0.08);
+  border-radius: calc(var(--space0) * 4);
+}
+
+.login-register-background-container button {
+  width: 50%;
+  height: auto;
+  border: none;
+  background: transparent;
+  color: var(--subheadingTextColor);
+  font-weight: var(--medium);
+  font-size: var(--buttonText);
+  padding: 0.6rem 0;
+  border-radius: calc(var(--space0) * 4);
+  cursor: pointer;
+}
+
+.login-register-background-container button.active {
+  background-color: var(--pryColor);
+  color: var(--buttonTextColor);
+}
+
+.main-card {
+  width: 100%;
+  height: auto;
+  background-color: var(--formBackgroundColor);
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  row-gap: var(--space3);
+  padding: var(--space1);
+  border-radius: var(--space3);
+  box-shadow: 0 var(--space6) var(--space4) rgba(0, 0, 0, 0.08);
+}
+
+.heading-sub-heading-form-cont {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  row-gap: var(--space1);
+}
+
+.heading-and-sub-heading-container {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  row-gap: var(--space5);
+}
+
+.heading-container {
+  width: fit-content;
+  height: auto;
+}
+
+.heading-container h1 {
+  color: var(--pryTextColor);
+  font-weight: var(--black);
+  letter-spacing: -1.5px;
+  font-size: clamp(1.5rem, 1rem + 1vw, 2rem);
+}
+
+.sub-heading-container {
+  width: fit-content;
+  height: auto;
+}
+
+.sub-heading-container p {
+  color: var(--subheadingTextColor);
+  font-size: var(--buttonText);
+  font-weight: var(--regular);
+}
+
+.form-section {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  row-gap: var(--space2);
+}
+
+.input-group-container {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  row-gap: var(--space5);
+}
+
+.input-group-container label {
+  font-size: var(--labelText);
+  font-weight: var(--medium);
+  color: var(--pryTextColor);
+}
+
+.input-group-container input {
+  width: 100%;
+  height: auto;
+  padding: var(--space3) var(--space5);
+  border: 2px solid var(--inputBorderColor);
+  border-radius: var(--space4);
+  font-size: var(--inputText2);
+  color: var(--pryTextColor);
+  background-color: var(--inputBackgroundColor);
+}
+
+.input-group-container input:focus {
+  border: none;
+  outline: 2px solid var(--pryColor);
+}
+
+.input-group-container input::placeholder {
+  font-size: var(--placeholderText);
+  font-weight: var(--regular);
+  color: var(--placeholderTextColor);
+}
+
+.create-acct-btn-container {
+  width: 100%;
+  height: auto;
+}
+
+.create-acct-btn-container button {
+  width: 100%;
+  height: auto;
+  padding: var(--space3) var(--space5);
+  border-radius: var(--space4);
+  border: none;
+  outline: none;
+  background-color: var(--pryColor);
+  font-size: var(--buttonText);
+  font-weight: var(--semiBold);
+  color: var(--buttonTextColor);
+}
+
+.create-acct-btn-container button:hover {
+  background: var(--hoverColor);
+}
+
+.create-acct-btn-container button:active {
+  background: var(--activeColor);
+}
+
+.last-part-container {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  row-gap: var(--space2);
+}
+
+.terms-service-container {
+  width: 100%;
+  height: auto;
+  padding: 0 var(--space5);
+}
+
+.terms-service-container p {
+  font-size: var(--footerText2);
+  text-align: center;
+  color: var(--secondaryTextColor);
+  font-weight: var(--regular);
+  line-height: 1.125rem;
+}
+
+.t-o-s {
+  color: var(--pryColor);
+}
+
+.divider-section {
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  column-gap: var(--space3);
+}
+
+.divider-section hr {
+  flex: 1;
+  border: none;
+  border-top: 1px solid var(--dividerLineColor);
+}
+
+.divider-section span {
+  font-size: var(--buttonText);
+  color: var(--subheadingTextColor);
+}
+
+.google-github-link-container {
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  column-gap: var(--space3);
+}
+
+.continue-to {
+  display: flex;
+  align-items: center;
+  column-gap: var(--space5);
+  text-decoration: none;
+
+  border: 2px solid var(--inputBorderColor);
+  padding: var(--space3) calc(var(--space2) + var(--space2));
+  border-radius: 30rem;
+}
+
+.continue-to i {
+  font-size: 20px;
+  color: var(--iconColor);
+}
+
+.continue-to p {
+  color: var(--iconColor);
+  font-weight: var(--semiBold);
+  font-size: var(--buttonText);
+}
+
+.continue-to:hover {
+  background: var(--linkHover);
+}
+
+.continue-to:active {
+  background: var(--linkActive);
+}
+
+@media (max-width: 480px) {
+  .google-github-link-container {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space3);
+  }
+
+  .continue-to {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0.75rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pryColor: #007bff; /* keep brand blue */
+    --backgroundColor: #0f172a; /* dark page background */
+    --formBackgroundColor: #1e293b; /* dark card/background */
+    --inputBorderColor: #334155; /* darker neutral border */
+    --placeholderTextColor: #64748b;
+    --pryTextColor: #f1f5f9; /* main text */
+    --secondaryTextColor: #94a3b8; /* muted text */
+    --dividerLineColor: #334155;
+    --iconColor: #f1f5f9;
+    --buttonTextColor: #ffffff; /* stays white on blue */
+    --subheadingTextColor: #94a3b8;
+    --hoverColor: #0069d9; /* same as light */
+    --activeColor: #0056b3; /* same as light */
+    --linkHover: #1e293b; /* darker hover for links */
+    --linkActive: #334155;
+    --inputBackgroundColor: #273244;
+  }
+}
